@@ -1,0 +1,17 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "src/components/Hero.astro";
+import ConsoleList from "src/components/ConsoleList.astro";
+import Features from "src/components/Features.astro";
+import Help from "src/components/Help.svelte";
+import TEST from "src/components/test.svelte";
+---
+
+<Layout>
+  <Hero />
+  <ConsoleList />
+  <Features />
+  <TEST client:load />
+  <Help client:load />
+</Layout>
+

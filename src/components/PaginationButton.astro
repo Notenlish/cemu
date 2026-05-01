@@ -1,0 +1,31 @@
+---
+import { Button } from "$lib/components/ui/button";
+interface Props {
+    curPage: number;
+    offset: number;
+    url: string;
+    maxPage: number;
+    minPage: number;
+}
+const { curPage, offset, url, maxPage, minPage } = Astro.props;
+
+const newPage = curPage + offset;
+const showCurrentPage = offset == 0;
+const possible = newPage >= minPage && newPage < maxPage && !showCurrentPage;
+---
+
+{
+    possible && (
+        <Button type="button" href={`${url}/${newPage}`}>
+            Page {newPage}
+        </Button>
+    )
+}
+
+{
+    showCurrentPage && (
+        <Button disabled type="button" href={`${url}/${newPage}`}>
+            Page {newPage}
+        </Button>
+    )
+}

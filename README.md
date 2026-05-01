@@ -2,22 +2,13 @@
 
 Web based retro emulator. https://cool-emu.pages.dev/
 
+Based on emulatorjs https://github.com/EmulatorJS/EmulatorJS
+
 ## Deployment
 
-Do not actually think you can deploy this like a normal person. I am doing deployments manually because I am a maniac and don't want to connect R2 and some other stupidly named cloudflare service to store my assets.
+To deploy you need to gather dist files yourself(run the build command) and then create a cloudflare pages deployment. Then, go to cloudflare dashboard, create an pages project and use wrangler to upload the files because Cloudflare doesn't like it when you upload more than 1000+ files using the webpage.
 
-To deploy you need to scrape the files yourself and then create a cloudflare pages deployment. Then, go to cloudflare dashboard, create an pages project and use wrangler to upload the files because Cloudflare doesn't like it when you upload more than 1000+ files using the webpage.
-
-run this:
-`wrangler login`
-
-then do: `wrangler pages deploy dist`
-
-Don't try to deploy to my project though, so you need to update wrangler.jsonc so that its your project instead.
-
-you either need to create a new project or use an existing project that you own.
-
-Uploading files takes a really long time.
+`wrangler pages deploy dist`
 
 wrangler has 20k file limit, be careful about that
 
@@ -25,7 +16,9 @@ check file count using `find . -type f | wc -l`
 
 
 ## Build
-dont forget to check if the js files of emulator.js are minified. run `npm run build`.
+Don't forget to check if the js files of emulator.js are minified. 
+
+run `npm run build`.
 
 
 ## Dev Server

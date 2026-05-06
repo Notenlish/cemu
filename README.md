@@ -6,11 +6,11 @@ Based on emulatorjs https://github.com/EmulatorJS/EmulatorJS
 
 ## Deployment
 
-To deploy you need to gather dist files yourself(run the build command) and then create a cloudflare pages deployment. Then, go to cloudflare dashboard, create an pages project and use wrangler to upload the files because Cloudflare doesn't like it when you upload more than 1000+ files using the webpage.
+To deploy you need to run the build command and then create a cloudflare pages deployment using wrangler cli.
 
 `wrangler pages deploy dist`
 
-wrangler has 20k file limit, be careful about that
+wrangler has 20k file limit.
 
 check file count using `find . -type f | wc -l`
 
